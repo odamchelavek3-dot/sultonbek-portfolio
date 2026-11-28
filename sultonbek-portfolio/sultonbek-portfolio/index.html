@@ -1,0 +1,1349 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="uz"><head>
+
+<head>
+    <title>Portfolio</title>
+</head>
+
+
+
+
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Sulton Salohiddinov — Tilda Muhandisi &amp; Veb-Dasturchi</title>
+<!-- Tailwind CSS v3 CDN with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              cream: '#F9F8F5',
+              sand: '#F4F1EA',
+              emerald: '#0e4a36',
+              emeraldLight: '#18634b',
+              dark: '#121316',
+              muted: '#686B73',
+              border: '#E8E5DD',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles: General & Utilities -->
+<style data-purpose="custom-layout">
+    body {
+      background-color: #F9F8F5;
+      color: #121316;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .dashed-divider {
+      background-image: linear-gradient(to right, #CBD5E1 50%, rgba(255,255,255,0) 0%);
+      background-position: top;
+      background-size: 14px 1px;
+      background-repeat: repeat-x;
+    }
+    .section-title-line {
+      width: 48px;
+      height: 3px;
+      background-color: #121316;
+      margin: 12px auto 0 auto;
+      border-radius: 9999px;
+    }
+
+    /* ============================================================
+       2-Way Bi-Directional Scroll Animation Engine
+       (Pastga tushganda va Tepaga chiqqanda ishlaydi)
+       ============================================================ */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, #0e4a36, #10b981, #34d399, #0e4a36);
+      background-size: 200% 100%;
+      z-index: 9999;
+      width: 0%;
+      transition: width 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+      pointer-events: none;
+    }
+
+    #back-to-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background-color: #0e4a36;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px -4px rgba(14, 74, 54, 0.4), 0 6px 10px -4px rgba(14, 74, 54, 0.2);
+      cursor: pointer;
+      z-index: 90;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px) scale(0.85);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    #back-to-top.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+    #back-to-top:hover {
+      background-color: #18634b;
+      transform: translateY(-4px) scale(1.08);
+      box-shadow: 0 14px 28px -4px rgba(14, 74, 54, 0.5);
+    }
+
+    /* Core Reveal Properties */
+    .reveal,
+    [data-reveal] {
+      opacity: 0;
+      filter: blur(4px);
+      transition-property: opacity, transform, filter;
+      transition-duration: 0.75s;
+      transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform, filter;
+    }
+
+    /* Default (Upwards Entrance / Downwards Exit) */
+    .reveal.exit-bottom,
+    [data-reveal].exit-bottom,
+    [data-reveal="up"].exit-bottom {
+      opacity: 0;
+      transform: translateY(42px);
+      filter: blur(4px);
+    }
+    .reveal.exit-top,
+    [data-reveal].exit-top,
+    [data-reveal="up"].exit-top {
+      opacity: 0;
+      transform: translateY(-42px);
+      filter: blur(4px);
+    }
+
+    /* Reveal Left */
+    [data-reveal="left"].exit-bottom {
+      opacity: 0;
+      transform: translate(-45px, 20px);
+      filter: blur(4px);
+    }
+    [data-reveal="left"].exit-top {
+      opacity: 0;
+      transform: translate(-45px, -20px);
+      filter: blur(4px);
+    }
+
+    /* Reveal Right */
+    [data-reveal="right"].exit-bottom {
+      opacity: 0;
+      transform: translate(45px, 20px);
+      filter: blur(4px);
+    }
+    [data-reveal="right"].exit-top {
+      opacity: 0;
+      transform: translate(45px, -20px);
+      filter: blur(4px);
+    }
+
+    /* Reveal Zoom */
+    [data-reveal="zoom"].exit-bottom {
+      opacity: 0;
+      transform: scale(0.9) translateY(25px);
+      filter: blur(4px);
+    }
+    [data-reveal="zoom"].exit-top {
+      opacity: 0;
+      transform: scale(0.9) translateY(-25px);
+      filter: blur(4px);
+    }
+
+    /* Active Visible State (in Viewport) */
+    .reveal.is-visible,
+    [data-reveal].is-visible {
+      opacity: 1 !important;
+      transform: translate(0, 0) scale(1) !important;
+      filter: blur(0px) !important;
+    }
+
+    /* Stagger Delays */
+    [data-delay="75"] { transition-delay: 75ms; }
+    [data-delay="100"] { transition-delay: 100ms; }
+    [data-delay="150"] { transition-delay: 150ms; }
+    [data-delay="200"] { transition-delay: 200ms; }
+    [data-delay="250"] { transition-delay: 250ms; }
+    [data-delay="300"] { transition-delay: 300ms; }
+    [data-delay="350"] { transition-delay: 350ms; }
+    [data-delay="400"] { transition-delay: 400ms; }
+    [data-delay="500"] { transition-delay: 500ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, [data-reveal] {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+      }
+      #scroll-progress { display: none; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-emerald selection:text-white">
+<!-- Top Real-time Scroll Indicator -->
+<div id="scroll-progress" aria-hidden="true"></div>
+<!-- BEGIN: MainHeader -->
+<header class="sticky top-0 z-50 bg-[#F9F8F5]/90 backdrop-blur-md border-b border-brand-border/80 transition-all duration-300">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<!-- Logo / Brand mark -->
+<a class="flex items-center gap-2 group" href="#">
+<div class="w-9 h-9 rounded-full bg-brand-emerald text-white flex items-center justify-center font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
+          S
+        </div>
+<span class="font-bold tracking-tight text-brand-dark text-lg">Geeks <span class="text-brand-emerald">Andijon</span></span>
+</a>
+<!-- Desktop Navigation Menu -->
+<nav class="hidden md:flex items-center gap-8 text-[15px] font-medium text-brand-muted">
+<a class="hover:text-brand-dark transition-colors" href="#about">Men haqimda</a>
+<a class="hover:text-brand-dark transition-colors" href="#education">Ta'lim</a>
+<a class="hover:text-brand-dark transition-colors" href="#skills">Qobiliyatlar</a>
+<a class="hover:text-brand-dark transition-colors" href="#services">Xizmatlarim</a>
+<a class="hover:text-brand-dark transition-colors" href="#projects">Loyihalar</a>
+</nav>
+<!-- Action Button & Mobile Hamburger Toggle -->
+<div class="flex items-center gap-3">
+<a class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-emerald hover:bg-brand-emeraldLight text-white font-medium text-sm transition-all duration-200 shadow-sm hover:shadow hover:-translate-y-0.5" href="#contact">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-square" aria-hidden="true" class="lucide lucide-message-square w-4 h-4"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg>
+<span>Bog'lanish</span>
+</a>
+<button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-brand-border bg-white text-brand-dark hover:bg-brand-sand transition-colors" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="mobile-menu">
+  <svg id="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+  <svg id="close-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation Menu -->
+<nav id="mobile-menu" class="hidden md:hidden border-t border-brand-border/80 bg-[#F9F8F5]/95 backdrop-blur-md px-6 py-5 space-y-2 shadow-lg" aria-label="Mobil navigatsiya">
+  <a class="mobile-nav-link block py-2.5 px-3 rounded-xl text-[15px] font-medium text-brand-muted hover:text-brand-dark hover:bg-brand-sand/70 transition-colors" href="#about">Men haqimda</a>
+  <a class="mobile-nav-link block py-2.5 px-3 rounded-xl text-[15px] font-medium text-brand-muted hover:text-brand-dark hover:bg-brand-sand/70 transition-colors" href="#education">Ta'lim</a>
+  <a class="mobile-nav-link block py-2.5 px-3 rounded-xl text-[15px] font-medium text-brand-muted hover:text-brand-dark hover:bg-brand-sand/70 transition-colors" href="#skills">Qobiliyatlar</a>
+  <a class="mobile-nav-link block py-2.5 px-3 rounded-xl text-[15px] font-medium text-brand-muted hover:text-brand-dark hover:bg-brand-sand/70 transition-colors" href="#services">Xizmatlarim</a>
+  <a class="mobile-nav-link block py-2.5 px-3 rounded-xl text-[15px] font-medium text-brand-muted hover:text-brand-dark hover:bg-brand-sand/70 transition-colors" href="#projects">Loyihalar</a>
+  <div class="pt-3 border-t border-brand-border/60">
+    <a class="mobile-nav-link w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-brand-emerald hover:bg-brand-emeraldLight text-white font-medium text-sm transition-all shadow-sm" href="#contact">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg>
+      <span>Bog'lanish</span>
+    </a>
+  </div>
+</nav>
+</header>
+<!-- END: MainHeader -->
+<main>
+<!-- BEGIN: HeroSection -->
+<section class="relative pt-12 pb-24 overflow-hidden border-b border-dashed border-neutral-300">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+<!-- Hero Text Details -->
+<div class="lg:col-span-7 space-y-6">
+<div data-reveal="up" data-delay="100" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-sand border border-brand-border text-brand-emerald text-xs font-bold uppercase tracking-wider">
+<span class="w-2 h-2 rounded-full bg-brand-emerald animate-pulse"></span>
+              Tilda Muhandisi
+            </div>
+<h1 data-reveal="up" data-delay="150" class="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-brand-dark tracking-tight leading-[1.08]">
+              Sulton <br>
+<span class="text-brand-dark">Salohiddinov</span>
+</h1>
+<p data-reveal="up" data-delay="200" class="text-brand-muted text-lg sm:text-xl font-normal leading-relaxed max-w-xl">
+              Men 3 yildan beri dasturlash sohasida ishlayman. Shu paytgacha Canva, Word, Excel, Figma, Tilda dasturlarida ishlayman.
+            </p>
+<div data-reveal="up" data-delay="250" class="pt-3 flex flex-wrap items-center gap-4">
+<a class="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-brand-dark hover:bg-neutral-800 text-white font-medium text-base transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5" href="#contact">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-circle" aria-hidden="true" class="lucide lucide-message-circle w-4 h-4 text-emerald-400"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>
+<span>Men bilan bog'lanish</span>
+</a>
+<a class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-neutral-300 hover:border-brand-dark bg-white/60 text-brand-dark font-medium text-base transition-all" href="#projects">
+<span>Loyihalarni ko'rish</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right w-4 h-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+</a>
+</div>
+<!-- Stats/Badges mini list -->
+<div data-reveal="up" data-delay="300" class="pt-6 grid grid-cols-3 gap-6 border-t border-brand-border/60 max-w-md">
+<div>
+<p class="text-3xl font-extrabold text-brand-dark">3+</p>
+<p class="text-xs uppercase tracking-wider text-brand-muted font-semibold mt-1">Yil tajriba</p>
+</div>
+<div>
+<p class="text-3xl font-extrabold text-brand-dark">30+</p>
+<p class="text-xs uppercase tracking-wider text-brand-muted font-semibold mt-1">Loyihalar</p>
+</div>
+<div>
+<p class="text-3xl font-extrabold text-brand-dark">100%</p>
+<p class="text-xs uppercase tracking-wider text-brand-muted font-semibold mt-1">Kafolat</p>
+</div>
+</div>
+</div>
+<!-- Hero Image Framed -->
+<div class="lg:col-span-5 flex justify-center lg:justify-end" data-reveal="zoom" data-delay="200">
+<div class="relative">
+<!-- Aesthetic decorative backdrop rings -->
+<div class="absolute -inset-4 rounded-full border border-neutral-300/80 -z-10 animate-[spin_60s_linear_infinite]"></div>
+<div class="absolute -inset-8 rounded-full border border-dashed border-neutral-300/60 -z-10"></div>
+<!-- Circular Portrait Frame matching reference style -->
+<div class="w-72 h-72 sm:w-96 sm:h-96 rounded-full p-2 bg-gradient-to-b from-neutral-200 to-neutral-400/30 shadow-2xl relative">
+<div class="w-full h-full rounded-full overflow-hidden border-4 border-white bg-neutral-100">
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtvHs1kV3h1XYnbzjHPOpFpwvxV3jXFRg3LSNogus2hCA000wTUK6SeyOKA3GKnhwcpUO0l-63mZuMxEgONQVb5YKtmutpV96i1lQ_tbG1DbKvs2kgH9pyYIEtNFR_w7Uksg8cPbYeikjY2sNhmAhE6M6cvjUuvI_bbtSpkJAt2YwJjTEuYb1XfWCDDxUPZ_v64NX-vxsZ7bM_RL5t70rCRDjm4lt3A6kfBBZl4ExQPKTIXp69pmw" alt="Sulton Salohiddinov" class="w-full h-full object-cover rounded-full" style="object-position: center center;">
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: AboutSection -->
+<section class="py-20 bg-brand-cream border-b border-brand-border" id="about">
+<div class="max-w-4xl mx-auto px-6 text-center">
+<div data-reveal="up">
+  <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">Men haqimda</h2>
+  <div class="section-title-line"></div>
+</div>
+<p data-reveal="up" data-delay="150" class="mt-8 text-lg sm:text-xl text-neutral-600 leading-relaxed font-normal">
+          Men zamonaviy texnologiyalar, sun'iy intellekt vositalaridan keng foydalanaman. Turli xil saytlar yaratish, Telegram botlar ishlab chiqish va kreativ loyihalar ustida ishlashni yoqtiraman. Har bir mijoz uchun alohida e'tibor va natijadorlikni birlamchi deb bilaman.
+        </p>
+</div>
+</section>
+<!-- END: AboutSection -->
+<!-- BEGIN: EducationSection -->
+<section class="py-24 bg-white border-b border-brand-border" id="education">
+<div class="max-w-5xl mx-auto px-6">
+<div class="text-center mb-16" data-reveal="up">
+<h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">Ta'lim</h2>
+<div class="section-title-line"></div>
+</div>
+<!-- Timeline container -->
+<div class="relative max-w-2xl mx-auto">
+<!-- Central Vertical Line -->
+<div class="absolute left-1/2 transform -translate-x-1/2 top-4 bottom-4 w-0.5 bg-neutral-200"></div>
+<!-- Timeline Item 1 -->
+<div class="relative flex items-center justify-between mb-14 group" data-reveal="left" data-delay="100">
+<div class="w-5/12 text-right pr-8">
+<span class="inline-block px-3 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-sm font-semibold text-neutral-700">
+                2017-2021
+              </span>
+</div>
+<div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-white border-4 border-brand-dark z-10 group-hover:scale-125 transition-transform"></div>
+<div class="w-5/12 pl-8">
+<h3 class="text-lg font-bold text-brand-dark">Maktab</h3>
+<p class="text-brand-muted text-sm mt-0.5 font-medium">25-maktabda tahsil olganman</p>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative flex items-center justify-between group" data-reveal="right" data-delay="200">
+<div class="w-5/12 text-right pr-8">
+<span class="inline-block px-3 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-sm font-semibold text-neutral-700">
+                2020-2022
+              </span>
+</div>
+<div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-white border-4 border-brand-emerald z-10 group-hover:scale-125 transition-transform"></div>
+<div class="w-5/12 pl-8">
+<h3 class="text-lg font-bold text-brand-dark">Universitet</h3>
+<p class="text-brand-muted text-sm mt-0.5 font-medium">Andijon Davlat universiteti</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: EducationSection -->
+<!-- BEGIN: SkillsSection -->
+<section class="py-24 bg-brand-cream border-b border-brand-border" id="skills">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16" data-reveal="up">
+<h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">Qobiliyatlarim</h2>
+<div class="section-title-line"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+<!-- Skill 1: Canva -->
+<div data-reveal="up" data-delay="100" class="bg-white rounded-2xl p-8 border border-neutral-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center group hover:-translate-y-1">
+<div class="w-16 h-16 rounded-2xl bg-cyan-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="text-2xl font-bold italic text-[#00C4CC]">Canva</span>
+</div>
+<h3 class="text-xl font-bold text-brand-dark mb-3">Canva</h3>
+<p class="text-neutral-500 text-sm leading-relaxed">
+              Canva — bu grafik dizayn yaratish uchun qulay platforma. Unda ijtimoiy tarmoqlar uchun postlar va vizual rasmlar tayyorlash mumkin.
+            </p>
+</div>
+<!-- Skill 2: Tilda -->
+<div data-reveal="up" data-delay="200" class="bg-white rounded-2xl p-8 border border-neutral-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center group hover:-translate-y-1">
+<div class="w-16 h-16 rounded-2xl bg-orange-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="text-2xl font-black text-orange-500 font-serif">T</span>
+</div>
+<h3 class="text-xl font-bold text-brand-dark mb-3">Tilda</h3>
+<p class="text-neutral-500 text-sm leading-relaxed">
+              Tilda — zamonaviy va intuitiv veb-saytlar yaratish uchun platforma. Unda turli saytlar portfeli, lending page va mahsulot sahifalarini tezda yaratish mumkin.
+            </p>
+</div>
+<!-- Skill 3: Figma -->
+<div data-reveal="up" data-delay="300" class="bg-white rounded-2xl p-8 border border-neutral-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center group hover:-translate-y-1">
+<div class="w-16 h-16 rounded-2xl bg-purple-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="text-2xl font-black text-purple-600">Fg</span>
+</div>
+<h3 class="text-xl font-bold text-brand-dark mb-3">Figma</h3>
+<p class="text-neutral-500 text-sm leading-relaxed">
+              Figma — saytlar va mobil ilovalar dizaynini yaratish uchun mo'ljallangan vosita. Unda sahifa maketlari, tugmalar, interfeyslar va prototiplar tayyorlash mumkin.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: SkillsSection -->
+<!-- BEGIN: ValuePropositionSection -->
+<section class="py-24 bg-white border-b border-brand-border">
+<div class="max-w-6xl mx-auto px-6">
+<div class="text-center mb-16" data-reveal="up">
+<h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">Nega meni tanlashingiz kerak?</h2>
+<div class="section-title-line"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Proposition 1 -->
+<div data-reveal="up" data-delay="100" class="p-8 rounded-2xl bg-brand-cream border border-neutral-200 flex flex-col items-center text-center hover:border-brand-emerald transition-colors">
+<div class="w-14 h-14 rounded-full bg-white shadow-sm flex items-center justify-center text-brand-dark mb-5">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock-3" aria-hidden="true" class="lucide lucide-clock-3 w-6 h-6"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6h4"></path></svg>
+</div>
+<h3 class="text-lg font-bold text-brand-dark mb-2">Tez javob berish</h3>
+<p class="text-brand-muted text-sm leading-relaxed">
+              Har 12 soat ichida aloqaga chiqaman, sizning ko'nglingiz xotirjam bo'lishi uchun.
+            </p>
+</div>
+<!-- Proposition 2 -->
+<div data-reveal="up" data-delay="200" class="p-8 rounded-2xl bg-brand-cream border border-neutral-200 flex flex-col items-center text-center hover:border-brand-emerald transition-colors">
+<div class="w-14 h-14 rounded-full bg-white shadow-sm flex items-center justify-center text-brand-dark mb-5">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="briefcase" aria-hidden="true" class="lucide lucide-briefcase w-6 h-6"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
+</div>
+<h3 class="text-lg font-bold text-brand-dark mb-2">Katta tajriba</h3>
+<p class="text-brand-muted text-sm leading-relaxed">
+              Men shu vaqtgacha 30 dan ortiq loyihani muvaffaqiyatli yakunlaganman.
+            </p>
+</div>
+<!-- Proposition 3 -->
+<div data-reveal="up" data-delay="300" class="p-8 rounded-2xl bg-brand-cream border border-neutral-200 flex flex-col items-center text-center hover:border-brand-emerald transition-colors">
+<div class="w-14 h-14 rounded-full bg-white shadow-sm flex items-center justify-center text-brand-dark mb-5">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="badge-dollar-sign" aria-hidden="true" class="lucide lucide-badge-dollar-sign w-6 h-6"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path><path d="M12 18V6"></path></svg>
+</div>
+<h3 class="text-lg font-bold text-brand-dark mb-2">Pul qaytarish</h3>
+<p class="text-brand-muted text-sm leading-relaxed">
+              Agar tuzilgan muddat va talablarni bajarmasam, to'lovingiz to'liq qaytariladi.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ValuePropositionSection -->
+<!-- BEGIN: ServicesSection -->
+<section class="py-24 bg-brand-cream border-b border-brand-border" id="services">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16" data-reveal="up">
+<h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">Xizmatlarim</h2>
+<div class="section-title-line"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Service Card 1 -->
+<div data-reveal="up" data-delay="100" class="bg-white rounded-2xl overflow-hidden border border-neutral-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="h-48 overflow-hidden bg-neutral-100 relative">
+<img alt="HTML/CSS verstka preview" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhjRT-fRbhh4RNIQP2Gn_Q66sAX2y3phDURozIKXot2ojkPPqnD69aVleljACAvSDv-bqQr3yYUJqvUPwB-9YPBKyKZLIGU2rXmNgmr-81X0NQ0X1t3r3rH5OM8vkpGJxQfYG2U4M1BljeK-RXrIIxqDXd7tWTOdW_BPHOl2d3zxZxLKp-4TDqUF7nXIb2SRqXrVZUOOKlN0HpLbx0JEPZYDZ_xnUMsHwkFRe0cg">
+<span class="absolute top-3 left-3 bg-brand-dark/80 backdrop-blur-sm text-white text-xs px-2.5 py-1 rounded-full font-medium">Tezkor</span>
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold text-brand-dark mb-2">24 soat ichida HTML/CSS verstka</h3>
+<p class="text-neutral-500 text-sm leading-relaxed">
+                  Har 24 soat ichida HTML/CSS dan foydalangan holda Figma maketni pixel-perfect verska qilaman.
+                </p>
+</div>
+</div>
+<div class="p-6 pt-0 flex gap-3">
+<a class="flex-1 text-center py-2.5 px-4 rounded-xl bg-brand-dark hover:bg-neutral-800 text-white font-medium text-sm transition-colors" href="#contact">
+                Bog'lanish
+              </a>
+<button class="px-4 py-2.5 rounded-xl border border-neutral-300 text-neutral-700 hover:border-brand-dark text-sm font-medium transition-colors">
+                Namuna
+              </button>
+</div>
+</div>
+<!-- Service Card 2 -->
+<div data-reveal="up" data-delay="200" class="bg-white rounded-2xl overflow-hidden border border-neutral-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="h-48 overflow-hidden bg-neutral-100 relative">
+<img alt="Landing page preview" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbuw8cBe5xPbsTAmBtZjwHA1Yvm9d41Jl7BDCAxwpOq_hlUzMDP_3aHiJ8V7A7YdmIOoNCjVENpQqC_uiGlmO_SkNpD0cL_O4d7y74wsoIhI8tpgVSlukvC3-LzZfcGm34qV5_Y4Q3Ilo4go4gobHEsGsllV29XMR40Za52rZybm2xQw-EAqOxH6GAYqg4FTxcNmHlrNSe_VX6sHskOIFl8emgkXQ-TZT4obFT9w">
+<span class="absolute top-3 left-3 bg-brand-emerald text-white text-xs px-2.5 py-1 rounded-full font-medium">Mashhur</span>
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold text-brand-dark mb-2">Biznes saytlari uchun Landing Page</h3>
+<p class="text-neutral-500 text-sm leading-relaxed">
+                  Har qanday biznesingizni sotuvini oshiruvchi veb-saytni 24 soat ichida yasab beraman.
+                </p>
+</div>
+</div>
+<div class="p-6 pt-0">
+<a class="block w-full text-center py-2.5 px-4 rounded-xl bg-brand-dark hover:bg-neutral-800 text-white font-medium text-sm transition-colors" href="#contact">
+                Bog'lanish
+              </a>
+</div>
+</div>
+<!-- Service Card 3 -->
+<div data-reveal="up" data-delay="300" class="bg-white rounded-2xl overflow-hidden border border-neutral-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="h-48 overflow-hidden bg-neutral-100 relative">
+<img alt="Portfolio sayt preview" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCD3yhwmdXuPkXOJDPb5zWvqyh6xt4hJQWwUi1P5aDi01bMi8Uz6NiifYgoq2NgVE_hUHbwURorKz7rH0SMooUbbCyZfd1LWE96bcEzX5QCkmgSS1Xix0VWXQ5gG7J0UvJ8SSXE1QSOlsHs9nmqO0vWWBKUNhAZYgrUMLIptTT9-17gK3xp2YZDQ2AIR4_zLO0a0ggQ08LSLLDg-4kCaB0qLtBr9tnBVuOwtAXfQ">
+<span class="absolute top-3 left-3 bg-neutral-800 text-white text-xs px-2.5 py-1 rounded-full font-medium">Individual</span>
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold text-brand-dark mb-2">Portfolio sayt</h3>
+<p class="text-neutral-500 text-sm leading-relaxed">
+                  24 soat ichida sizning shaxsiy portfoli saytingizni yasab beraman.
+                </p>
+</div>
+</div>
+<div class="p-6 pt-0">
+<a class="block w-full text-center py-2.5 px-4 rounded-xl bg-brand-dark hover:bg-neutral-800 text-white font-medium text-sm transition-colors" href="#contact">
+                Bog'lanish
+              </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ServicesSection -->
+<!-- BEGIN: ProjectsSection -->
+<section class="py-24 bg-neutral-200/60 border-b border-brand-border" id="projects">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16" data-reveal="up">
+<h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">Loyihalarim</h2>
+<div class="section-title-line"></div>
+</div>
+<!-- Project Slider Mockup / Gallery -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Portfolio 1: Personal Branding Site -->
+<div data-reveal="up" data-delay="100" class="group bg-white rounded-2xl p-4 shadow-sm border border-neutral-200 flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="rounded-xl overflow-hidden bg-neutral-100 border border-neutral-200/80 mb-4 h-52 relative">
+<img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=800&q=80" alt="Shaxsiy Veb-sayt preview" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+<div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15"></div>
+<span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-brand-dark text-[11px] px-2.5 py-1 rounded-full font-mono font-semibold shadow-sm">portfolio-sulton.uz</span>
+</div>
+<div>
+<h4 class="font-bold text-brand-dark">Shaxsiy Veb-sayt</h4>
+<p class="text-xs text-neutral-500 mt-1">Minimalist portfolio va taqdimot</p>
+</div>
+</div>
+<!-- Portfolio 2: Bespoke Atelier Disciplines -->
+<div data-reveal="up" data-delay="200" class="group bg-neutral-900 text-white rounded-2xl p-4 shadow-md border border-neutral-800 flex flex-col justify-between hover:shadow-xl transition-shadow">
+<div class="rounded-xl overflow-hidden bg-neutral-800 mb-4 h-52 relative border border-neutral-700">
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Bespoke Atelier Disciplines preview" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+<div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/30"></div>
+<span class="absolute top-3 left-3 text-[11px] tracking-widest uppercase font-serif text-amber-200 bg-black/55 backdrop-blur-sm px-2.5 py-1 rounded-full border border-amber-200/30">Bespoke Atelier</span>
+<p class="absolute bottom-3 left-3 text-[11px] text-neutral-200 font-medium">Arxitektura &amp; Interior Design</p>
+</div>
+<div>
+<h4 class="font-bold text-white">Bespoke Atelier Disciplines</h4>
+<p class="text-xs text-neutral-400 mt-1">Premium korporativ landing page</p>
+</div>
+</div>
+<!-- Portfolio 3: Coffee Shop / Restaurant -->
+<div data-reveal="up" data-delay="300" class="group bg-white rounded-2xl p-4 shadow-sm border border-neutral-200 flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="rounded-xl overflow-hidden bg-[#FAF6F0] mb-4 h-52 relative border border-amber-100">
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Kofexona Onlayn Menyu preview" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+<div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-black/25"></div>
+<div class="absolute top-3 left-3 right-3 flex justify-between items-center text-[11px] font-semibold">
+<span class="bg-white/90 backdrop-blur-sm text-neutral-800 px-2.5 py-1 rounded-full shadow-sm">Caramel Macchiato</span>
+<span class="bg-amber-800/90 backdrop-blur-sm text-amber-50 px-2.5 py-1 rounded-full shadow-sm">18,000 so'm</span>
+</div>
+<div class="absolute bottom-3 left-3 text-[11px] text-amber-50 font-medium">Klassik kruassan va qahva menyusi</div>
+</div>
+<div>
+<h4 class="font-bold text-brand-dark">Kofexona Onlayn Menyu</h4>
+<p class="text-xs text-neutral-500 mt-1">Restoran &amp; kafe uchun buyurtma sayti</p>
+</div>
+</div>
+</div>
+<!-- Carousel navigation indicators -->
+<div class="flex items-center justify-center gap-2 mt-8">
+<span class="w-2.5 h-2.5 rounded-full bg-brand-dark"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-neutral-400"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-neutral-400"></span>
+</div>
+</div>
+</section>
+<!-- END: ProjectsSection -->
+<!-- BEGIN: TeamSection -->
+<section class="py-24 bg-neutral-300/40 border-b border-brand-border">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16" data-reveal="up">
+<h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">Bizning jamoa</h2>
+<div class="section-title-line"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Member 1: Stark Eva -->
+<div data-reveal="up" data-delay="100" class="bg-white rounded-2xl p-6 border border-neutral-200 shadow-sm flex flex-col">
+<div class="aspect-square rounded-xl overflow-hidden bg-neutral-200 mb-6">
+<img alt="Stark Eva" class="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-oO83oTqicGchXjmI3ROSpb4tTdXyNVYB0khBRPKp8DQA8zEygNjX26nC4FMZFzTmvz3kp7fAoRy162Waui1PRnksGjRmddWqFoOhlMgYN8VyTEvt_OtCVHXv4pvb7Hs6FZoU1ohd0BWaTumrgO7GkBH2H8s7h5zVDEafiur6dQ7qoYtpQNtU2XEE2YVVK0RFVHZdGTqFShfVB4_GRIfZzrjFRYDpauVRMw-i6g">
+</div>
+<h3 class="text-xl font-bold text-brand-dark">Stark Eva</h3>
+<p class="text-xs font-semibold text-brand-emerald uppercase tracking-wider mt-0.5 mb-3">Katta Dizayner</p>
+<p class="text-neutral-600 text-sm leading-relaxed mt-auto pt-3 border-t border-neutral-100">
+<strong class="text-brand-dark">Klar hammaimizik haqda:</strong> Foydalanuvchilar qulayligi uchun zamonaviy va intuitiv interfeyslar yaratish bo'yicha mutaxassis.
+            </p>
+</div>
+<!-- Member 2: Tohira Iminova -->
+<div data-reveal="up" data-delay="200" class="bg-white rounded-2xl p-6 border border-neutral-200 shadow-sm flex flex-col">
+<div class="aspect-square rounded-xl overflow-hidden bg-neutral-200 mb-6">
+<img alt="Tohira Iminova" class="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIsg0ezDN3UIUofmGKJpUEpo4yQd0a27q1E0ccv3geT_k8SYs2S3EVoW9JgvqUGPFmbDfCkxxXZNC67ixw5hb3ZD_bZCXgjGBjfUxXy6mds0f98gvmmYbbkGefsoXdr7n1TRdrTjwDrluLek47kTHgKZyp9DpVngy8TmlTyj4gwY_qkytA4abzulSp6FSnvgPTQRVX8UrOXKAkIxNvHP-cGt_f7JGkXe4ShOuFeA">
+</div>
+<h3 class="text-xl font-bold text-brand-dark">Tohira Iminova</h3>
+<p class="text-xs font-semibold text-brand-emerald uppercase tracking-wider mt-0.5 mb-3">Dasturchi</p>
+<p class="text-neutral-600 text-sm leading-relaxed mt-auto pt-3 border-t border-neutral-100">
+              Frontend dasturlash hamda zamonaviy veb-arxitektura bo'yicha kuchli tajribaga ega yetuk mutaxassis.
+            </p>
+</div>
+<!-- Member 3: Eva Stark -->
+<div data-reveal="up" data-delay="300" class="bg-white rounded-2xl p-6 border border-neutral-200 shadow-sm flex flex-col">
+<div class="aspect-square rounded-xl overflow-hidden bg-neutral-200 mb-6">
+<img alt="Eva Stark" class="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkstiJQON2Su0Vszl51cFZvT7LM3KgzdKlmR-Vp3QIudNPCe7xwTeO6dNIuHs1-tgQ3UcLi0ZcjKu4TW9kCeUNbXJ9yvkzd9eh7ZF4KSuVilVE2OTvAGTM8nmAJQeYKe_G4svTdZiJnwy8p7v85icsnqmKsnxi93Qzv918jlBa1R5PZpHq7Qf9VjVqWHnqtVRqRwVNjPBD2pVp6vHrqQzxbdBCczsrI7X3D4BpOA">
+</div>
+<h3 class="text-xl font-bold text-brand-dark">Eva Stark</h3>
+<p class="text-xs font-semibold text-brand-emerald uppercase tracking-wider mt-0.5 mb-3">Tarkib menejeri</p>
+<p class="text-neutral-600 text-sm leading-relaxed mt-auto pt-3 border-t border-neutral-100">
+              Loyihalarni to'g'ri rejalashtirish, sifat nazorati va mijoz bilan samarali aloqa o'rnatish boshqaruvchisi.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: TeamSection -->
+<!-- BEGIN: TestimonialsSection -->
+<section class="py-24 bg-white border-b border-brand-border">
+<div class="max-w-6xl mx-auto px-6">
+<div class="text-center mb-16" data-reveal="up">
+<h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">Bizga ishonch bildirgan mijozlar</h2>
+<div class="section-title-line"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Client 1 -->
+<div data-reveal="up" data-delay="100" class="p-8 rounded-2xl bg-brand-cream border border-neutral-200/80 flex flex-col items-center text-center">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-5 border-2 border-brand-dark">
+<img alt="Eva Stark" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWRUBjkrodgU68jz63tD0uifWf_LXY9aMf3BQXWoBbBwe9Ahr100R3VYaXiE1DVb9kDIm2yETbhHsBtDWR6yJ3FTBUM36yVZNYYNg0yX0oHkemXHMqkTsqcj7BbzIIjniCTrXWCVhAR-c_re05KGNgXp0CW67wLRCofftjrhMJjbZ9EN4ZPurNDHl2z-Us7Ec-vwQljX4HOQcQlyd8brYTYgHZ8K8IC5Jy_A4sIQ">
+</div>
+<h3 class="text-lg font-bold text-brand-dark">Eva Stark</h3>
+<div class="flex text-amber-500 my-2">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-amber-500"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-amber-500"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-amber-500"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-amber-500"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-amber-500"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+</div>
+<p class="text-neutral-500 text-sm leading-relaxed mt-2 italic">
+              "Eva is the voice of our brand. She spends hours making our clients feel cared for and enjoying their communication with the company."
+            </p>
+</div>
+<!-- Client 2 -->
+<div data-reveal="up" data-delay="200" class="p-8 rounded-2xl bg-brand-cream border border-neutral-200/80 flex flex-col items-center text-center">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-5 border-2 border-brand-dark">
+<img alt="Julia Bush" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaCzWYZYcs4p6Hzw6OXzE6-wsk6CKRZN-JdxXj90HXqxyZvN3isZNoNX_vB23wlq9I6UgR1XzH50gXB21sxkZ44LF9ipRFld5zM15t8i4BZXm_5CIFzv5hQP5uQIHFei2RVoFogOnr_GvPAWuAr2u1t7NpAVGv8CUNyQ1ti4AUuwFxzAKsYOmx_Nc6LOjySvDoaNkSt13AX7NFc3nK18O29CQk6nzvd7kx4rqpkA">
+</div>
+<h3 class="text-lg font-bold text-brand-dark">Julia Bush</h3>
+<div class="flex text-amber-500 my-2">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-amber-500"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-amber-500"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-amber-500"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-amber-500"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-amber-500"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+</div>
+<p class="text-neutral-500 text-sm leading-relaxed mt-2 italic">
+              "Activities rose of everything you can see. She spent five years in London learning visual communication. She loves her visual knowledge."
+            </p>
+</div>
+<!-- Client 3 -->
+<div data-reveal="up" data-delay="300" class="p-8 rounded-2xl bg-brand-cream border border-neutral-200/80 flex flex-col items-center text-center">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-5 border-2 border-brand-dark">
+<img alt="Max Holden" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYHjIqbSr7N1YBypPrHk395EXqFk4u-V9NaXGWrDkODpvnzD-t6LbLLgDWIKDjSreWCroIGroA-ZR9738CJQTzKjF9DFwJEbegQBDlqZJRIXMTNpwqt3KFwR4s3QKwB0u2enEOVjQQZgluUXBYZxMA3M9PBCJ_8AbSrkbgLWqrw2Z0c_EJJLD7QiXBK4zWI7M8v8tvwSbbrTfucoY3Fd2kJlskNf8M_KKQ5eqwWw">
+</div>
+<h3 class="text-lg font-bold text-brand-dark">Max Holden</h3>
+<div class="flex text-amber-500 my-2">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-amber-500"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-amber-500"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-amber-500"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-amber-500"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-amber-500"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+</div>
+<p class="text-neutral-500 text-sm leading-relaxed mt-2 italic">
+              "Max founded our company. He is the father of our main goals and values. He loves providing great solutions for clients."
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: TestimonialsSection -->
+<!-- BEGIN: ProcessStepsSection -->
+<section class="py-24 bg-neutral-200/50 border-b border-brand-border">
+<div class="max-w-6xl mx-auto px-6">
+<div class="text-center mb-16" data-reveal="up">
+<h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">Muammoni yechimgacha bo'lgan yo'l</h2>
+<div class="section-title-line"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative items-center">
+<!-- Step 1 -->
+<div data-reveal="up" data-delay="100" class="bg-white p-8 rounded-2xl border border-neutral-200 text-center relative shadow-sm">
+<div class="w-16 h-16 rounded-full bg-brand-cream border border-neutral-300 mx-auto flex items-center justify-center text-brand-dark mb-5">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-check" aria-hidden="true" class="lucide lucide-user-check w-7 h-7"><path d="m16 11 2 2 4-4"></path><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+</div>
+<span class="inline-block px-3 py-0.5 rounded-full bg-neutral-100 text-xs font-bold text-neutral-600 mb-2">1-bosqich</span>
+<h3 class="text-base font-bold text-brand-dark leading-snug">
+              Xizmatlarim bilan tanishib chiqing
+            </h3>
+</div>
+<!-- Step 2 -->
+<div data-reveal="up" data-delay="200" class="bg-white p-8 rounded-2xl border border-neutral-200 text-center relative shadow-sm">
+<div class="w-16 h-16 rounded-full bg-brand-cream border border-neutral-300 mx-auto flex items-center justify-center text-brand-dark mb-5">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail-check" aria-hidden="true" class="lucide lucide-mail-check w-7 h-7"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"></path><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path><path d="m16 19 2 2 4-4"></path></svg>
+</div>
+<span class="inline-block px-3 py-0.5 rounded-full bg-neutral-100 text-xs font-bold text-neutral-600 mb-2">2-bosqich</span>
+<h3 class="text-base font-bold text-brand-dark leading-snug">
+              Menga xabar yoki taklif yuboring.
+            </h3>
+</div>
+<!-- Step 3 -->
+<div data-reveal="up" data-delay="300" class="bg-white p-8 rounded-2xl border border-neutral-200 text-center relative shadow-sm">
+<div class="w-16 h-16 rounded-full bg-brand-cream border border-neutral-300 mx-auto flex items-center justify-center text-brand-dark mb-5">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="timer" aria-hidden="true" class="lucide lucide-timer w-7 h-7"><line x1="10" x2="14" y1="2" y2="2"></line><line x1="12" x2="15" y1="14" y2="11"></line><circle cx="12" cy="14" r="8"></circle></svg>
+</div>
+<span class="inline-block px-3 py-0.5 rounded-full bg-emerald-50 text-xs font-bold text-brand-emerald mb-2">Natija</span>
+<h3 class="text-base font-bold text-brand-dark leading-snug">
+              24 soat ichida muammoingizni hal qiluvchi saytni yaratib beraman
+            </h3>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ProcessStepsSection -->
+<!-- BEGIN: ContactFormSection -->
+<section class="py-24 bg-white" id="contact"><div class="max-w-7xl mx-auto px-6">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
+    <!-- Left Column: Contact Information -->
+    <div class="lg:col-span-5 space-y-8" data-reveal="left">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-sand border border-brand-border text-brand-emerald text-xs font-bold uppercase tracking-wider mb-4">
+          <span class="w-2 h-2 rounded-full bg-brand-emerald animate-pulse"></span>
+          Aloqa &amp; Hamkorlik
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-dark tracking-tight leading-tight">
+          Keling, birgalikda ajoyib loyiha yaratamiz!
+        </h2>
+        <p class="mt-4 text-brand-muted text-base sm:text-lg leading-relaxed font-normal">
+          Loyihangiz bo'yicha savollaringiz yoki takliflaringiz bo'lsa, quyidagi forma orqali xabar qoldiring yoki to'g'ridan-to'g'ri bog'laning.
+        </p>
+      </div>
+
+      <!-- Direct Contact Badges / Cards -->
+      <div class="space-y-4 pt-2">
+        <!-- Phone Card -->
+        <a href="tel:+998954900730" class="flex items-center gap-4 p-4 rounded-2xl bg-brand-cream border border-neutral-200/80 hover:border-brand-emerald hover:shadow-md transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center text-brand-emerald group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-brand-muted uppercase tracking-wider">Telefon</p>
+            <p class="text-base font-bold text-brand-dark mt-0.5 group-hover:text-brand-emerald transition-colors">+99895 490 07 30</p>
+          </div>
+        </a>
+
+        <!-- Telegram Card -->
+        <a href="https://t.me/UZX_207" target="_blank" rel="noopener" class="flex items-center gap-4 p-4 rounded-2xl bg-brand-cream border border-neutral-200/80 hover:border-brand-emerald hover:shadow-md transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center text-brand-emerald group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-brand-muted uppercase tracking-wider">Telegram</p>
+            <p class="text-base font-bold text-brand-dark mt-0.5 group-hover:text-brand-emerald transition-colors">@UZX_207</p>
+          </div>
+        </a>
+
+        <!-- Location & Availability Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div class="flex items-center gap-3 p-4 rounded-2xl bg-brand-cream border border-neutral-200/80">
+            <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-brand-dark flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-brand-muted uppercase tracking-wider">Manzil</p>
+              <p class="text-xs font-bold text-brand-dark mt-0.5">Andijon, O'zbekiston</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 p-4 rounded-2xl bg-brand-cream border border-neutral-200/80">
+            <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-brand-dark flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-brand-muted uppercase tracking-wider">Ish vaqti</p>
+              <p class="text-xs font-bold text-brand-emerald mt-0.5">24/7 aloqada</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Interactive Form Card -->
+    <div class="lg:col-span-7" data-reveal="right" data-delay="150">
+      <div class="bg-[#FAF6F0] rounded-2xl p-6 sm:p-10 border border-neutral-200/80 shadow-lg relative overflow-hidden">
+        <div class="mb-8">
+          <h3 class="text-2xl font-bold text-brand-dark tracking-tight">Xabar yuborish</h3>
+          <p class="text-sm text-neutral-500 mt-1">Quyidagi ma'lumotlarni to'ldiring, tez orada javob qaytaramiz.</p>
+        </div>
+
+        <form id="contact-form" class="space-y-5" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Name Input -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-700 mb-2" for="name">Ism-familiyangiz</label>
+              <input class="w-full px-4 py-3 rounded-xl border border-neutral-300 focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-colors text-sm bg-white shadow-sm text-brand-dark font-medium" id="name" placeholder="Masalan: Jasur Aliyev" required type="text">
+              <p id="name-error" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+            </div>
+            <!-- Phone Number Input -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-700 mb-2" for="phone">Telefon raqamingiz</label>
+              <input class="w-full px-4 py-3 rounded-xl border border-neutral-300 focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-colors text-sm bg-white shadow-sm text-brand-dark font-medium" id="phone" placeholder="+99895 490 07 30" required type="tel">
+              <p id="phone-error" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Telegram Username Input -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-700 mb-2" for="telegram">Telegram username</label>
+              <input class="w-full px-4 py-3 rounded-xl border border-neutral-300 focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-colors text-sm bg-white shadow-sm text-brand-dark font-medium" id="telegram" placeholder="@UZX_207" required type="text">
+              <p id="telegram-error" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+            </div>
+            <!-- Service Selection -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-700 mb-2" for="service_type">Xizmat turi</label>
+              <select class="w-full px-4 py-3 rounded-xl border border-neutral-300 focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-colors text-sm bg-white shadow-sm text-brand-dark font-medium" id="service_type">
+                <option value="landing">Landing Page</option>
+                <option value="verstka">HTML/CSS verstka</option>
+                <option value="portfolio">Portfolio sayt</option>
+                <option value="other">Boshqa...</option>
+              </select>
+              <p id="service_type-error" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+              <div id="custom-service-wrapper" class="mt-3 hidden">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-700 mb-2" for="custom_service">Boshqa xizmat turini kiriting</label>
+                <input class="w-full px-4 py-3 rounded-xl border border-neutral-300 focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-colors text-sm bg-white shadow-sm text-brand-dark font-medium" id="custom_service" placeholder="Masalan: Telegram bot, CRM tizim..." type="text">
+                <p id="custom_service-error" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Description / Requirements -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-700 mb-2" for="requirements">Loyiha haqida batafsil</label>
+            <textarea class="w-full px-4 py-3 rounded-xl border border-neutral-300 focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-colors text-sm bg-white shadow-sm text-brand-dark font-medium" id="requirements" placeholder="Loyihangiz g'oyasi yoki talablari haqida yozing..." rows="4" required></textarea>
+            <p id="requirements-error" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+          </div>
+
+          <!-- Form Status Notification -->
+          <div id="form-status" class="hidden rounded-xl p-4 text-sm font-medium flex items-start gap-3"></div>
+
+          <!-- Submit Button -->
+          <div class="pt-2">
+            <button id="submit-btn" class="w-full inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-brand-dark hover:bg-neutral-800 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm transition-all duration-200 shadow-md hover:shadow-xl hover:-translate-y-0.5" type="submit">
+              <span id="submit-btn-text">Xabarni yuborish</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div></section>
+<!-- END: ContactFormSection -->
+</main>
+<!-- BEGIN: MainFooter -->
+<footer class="bg-[#121316] text-white py-12 border-t border-neutral-800">
+<div data-reveal="up" class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+<!-- Brand & Copyright -->
+<div class="flex items-center gap-3 text-center md:text-left">
+<div class="w-8 h-8 rounded-full bg-brand-emerald text-white flex items-center justify-center font-bold text-sm">
+          S
+        </div>
+<p class="text-sm text-neutral-400">
+          © 2024 Sulton Salohiddinov. Barcha huquqlar himoyalangan.
+        </p>
+</div>
+<!-- Social Media Icons (matching reference footer) -->
+<div class="flex items-center gap-4">
+<a aria-label="Facebook" class="w-9 h-9 rounded-full bg-neutral-800 hover:bg-neutral-700 flex items-center justify-center text-neutral-300 hover:text-white transition-colors" href="#">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+</a>
+<a aria-label="Telegram" class="w-9 h-9 rounded-full bg-neutral-800 hover:bg-neutral-700 flex items-center justify-center text-neutral-300 hover:text-white transition-colors" href="https://t.me/UZX_207" target="_blank" rel="noopener">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="send" aria-hidden="true" class="lucide lucide-send w-4 h-4"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
+</a>
+<a aria-label="Instagram" class="w-9 h-9 rounded-full bg-neutral-800 hover:bg-neutral-700 flex items-center justify-center text-neutral-300 hover:text-white transition-colors" href="#">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+</a>
+<a aria-label="Globe" class="w-9 h-9 rounded-full bg-neutral-800 hover:bg-neutral-700 flex items-center justify-center text-neutral-300 hover:text-white transition-colors" href="#">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="globe" aria-hidden="true" class="lucide lucide-globe w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+</a>
+</div>
+</div>
+</footer>
+<!-- END: MainFooter -->
+<!-- Floating Back to Top Button -->
+<button id="back-to-top" aria-label="Tepaga qaytish" title="Tepaga qaytish">
+  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m18 15-6-6-6 6"/>
+  </svg>
+</button>
+
+<!-- Script to initialize Lucide icons -->
+<script data-purpose="lucide-icons-init">
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+    });
+</script>
+
+<!-- 2-Way Bi-Directional Scroll Animation Engine -->
+<script data-purpose="scroll-animation-engine">
+(function() {
+  const progressEl = document.getElementById('scroll-progress');
+  const backToTopBtn = document.getElementById('back-to-top');
+
+  // Update scroll progress & Back to Top button
+  function onScroll() {
+    const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+
+    if (progressEl && maxScroll > 0) {
+      const pct = Math.min(100, Math.max(0, (currentScrollY / maxScroll) * 100));
+      progressEl.style.width = pct + '%';
+    }
+
+    if (backToTopBtn) {
+      if (currentScrollY > 350) {
+        backToTopBtn.classList.add('active');
+      } else {
+        backToTopBtn.classList.remove('active');
+      }
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // 2-Way IntersectionObserver
+  const observerOptions = {
+    root: null,
+    threshold: 0.08,
+    rootMargin: '-20px 0px -20px 0px'
+  };
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const el = entry.target;
+      const rect = entry.boundingClientRect;
+
+      if (entry.isIntersecting) {
+        // Element entered viewport (scrolling either DOWN or UP)
+        el.classList.remove('exit-top', 'exit-bottom');
+        el.classList.add('is-visible');
+      } else {
+        // Element left viewport
+        el.classList.remove('is-visible');
+        if (rect.top < 0) {
+          // Scrolled down past the element (exited out the top)
+          el.classList.add('exit-top');
+          el.classList.remove('exit-bottom');
+        } else {
+          // Scrolled up past the element (exited out the bottom)
+          el.classList.add('exit-bottom');
+          el.classList.remove('exit-top');
+        }
+      }
+    });
+  }, observerOptions);
+
+  function initAnimations() {
+    const elements = document.querySelectorAll('[data-reveal], .reveal');
+    const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+
+    elements.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < windowHeight - 30 && rect.bottom > 30) {
+        el.classList.add('is-visible');
+      } else if (rect.top < 0) {
+        el.classList.add('exit-top');
+      } else {
+        el.classList.add('exit-bottom');
+      }
+      revealObserver.observe(el);
+    });
+
+    onScroll();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAnimations);
+  } else {
+    initAnimations();
+  }
+})();
+</script>
+
+<!-- Mobile Hamburger Menu Toggle -->
+<script data-purpose="mobile-menu-toggle">
+(function() {
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const hamburgerIcon = document.getElementById('hamburger-icon');
+  const closeIcon = document.getElementById('close-icon');
+  if (!menuBtn || !mobileMenu) return;
+
+  function setMenuOpen(isOpen) {
+    mobileMenu.classList.toggle('hidden', !isOpen);
+    if (hamburgerIcon) hamburgerIcon.classList.toggle('hidden', isOpen);
+    if (closeIcon) closeIcon.classList.toggle('hidden', !isOpen);
+    menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', isOpen ? 'Menyuni yopish' : 'Menyuni ochish');
+  }
+
+  menuBtn.addEventListener('click', () => {
+    const isCurrentlyHidden = mobileMenu.classList.contains('hidden');
+    setMenuOpen(isCurrentlyHidden);
+  });
+
+  mobileMenu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+})();
+</script>
+
+<!-- Contact Form Validation & Telegram Bot Integration (@POERTFOLIO_BOT) -->
+<script data-purpose="telegram-contact-form">
+(function() {
+  const BOT_TOKEN = '9210283980:AAHxTlOj8RGOjMIW_Si7ibmFgiUR2zK6y2E';
+  const DEFAULT_CHAT_ID = '8759154034';
+
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+
+  const fields = {
+    name: document.getElementById('name'),
+    phone: document.getElementById('phone'),
+    telegram: document.getElementById('telegram'),
+    service_type: document.getElementById('service_type'),
+    custom_service: document.getElementById('custom_service'),
+    requirements: document.getElementById('requirements')
+  };
+
+  const errors = {
+    name: document.getElementById('name-error'),
+    phone: document.getElementById('phone-error'),
+    telegram: document.getElementById('telegram-error'),
+    service_type: document.getElementById('service_type-error'),
+    custom_service: document.getElementById('custom_service-error'),
+    requirements: document.getElementById('requirements-error')
+  };
+
+  const customServiceWrapper = document.getElementById('custom-service-wrapper');
+  const statusBox = document.getElementById('form-status');
+  const submitBtn = document.getElementById('submit-btn');
+  const submitBtnText = document.getElementById('submit-btn-text');
+
+  const NORMAL_BORDER_CLASSES = ['border-neutral-300', 'focus:border-brand-emerald', 'focus:ring-brand-emerald'];
+  const ERROR_BORDER_CLASSES = ['border-red-500', 'focus:border-red-500', 'focus:ring-red-500'];
+
+  function normalizeTelegramUsername(value) {
+    return value
+      .trim()
+      .replace(/^https?:\/\/(t\.me|telegram\.me)\//i, '')
+      .replace(/^(t\.me|telegram\.me)\//i, '')
+      .replace(/^@+/, '')
+      .replace(/\/.*$/, '');
+  }
+
+  const validators = {
+    name(value) {
+      const trimmed = value.trim();
+      if (trimmed.length < 3 || !/^[a-zA-ZА-Яа-яЁё\s'`ʻ’ʼ-]+$/u.test(trimmed)) {
+        return "Iltimos, ism-familiyangizni to'liq kiriting (kamida 3 ta harf).";
+      }
+      return '';
+    },
+    phone(value) {
+      const cleaned = value.replace(/[\s\-()]/g, '');
+      if (!/^\+?\d{9,15}$/.test(cleaned)) {
+        return "Iltimos, to'g'ri telefon raqam kiriting (masalan: +99895 490 07 30).";
+      }
+      return '';
+    },
+    telegram(value) {
+      const username = normalizeTelegramUsername(value);
+      if (!/^[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(username)) {
+        return "Iltimos, to'g'ri Telegram username kiriting (masalan: @UZX_207).";
+      }
+      return '';
+    },
+    service_type(value) {
+      if (!value || !value.trim()) {
+        return "Iltimos, xizmat turini tanlang.";
+      }
+      return '';
+    },
+    custom_service(value) {
+      if (fields.service_type && fields.service_type.value === 'other') {
+        if (value.trim().length < 3) {
+          return "Iltimos, xizmat turini yozing (kamida 3 ta belgi).";
+        }
+      }
+      return '';
+    },
+    requirements(value) {
+      const trimmed = value.trim();
+      if (trimmed.length < 10) {
+        return "Iltimos, loyiha haqida batafsilroq ma'lumot yozing (kamida 10 ta belgi).";
+      }
+      return '';
+    }
+  };
+
+  function toggleCustomServiceField() {
+    if (!fields.service_type || !customServiceWrapper) return;
+    const isOther = fields.service_type.value === 'other';
+    customServiceWrapper.classList.toggle('hidden', !isOther);
+    if (isOther) {
+      if (fields.custom_service) fields.custom_service.focus();
+    } else {
+      if (fields.custom_service) fields.custom_service.value = '';
+      setFieldError('custom_service', '');
+    }
+  }
+
+  function setFieldError(key, message) {
+    const input = fields[key];
+    const errorEl = errors[key];
+    if (!input || !errorEl) return;
+
+    if (message) {
+      errorEl.textContent = message;
+      errorEl.classList.remove('hidden');
+      input.classList.remove(...NORMAL_BORDER_CLASSES);
+      input.classList.add(...ERROR_BORDER_CLASSES);
+      input.setAttribute('aria-invalid', 'true');
+    } else {
+      errorEl.textContent = '';
+      errorEl.classList.add('hidden');
+      input.classList.remove(...ERROR_BORDER_CLASSES);
+      input.classList.add(...NORMAL_BORDER_CLASSES);
+      input.removeAttribute('aria-invalid');
+    }
+  }
+
+  function validateField(key) {
+    const input = fields[key];
+    const validator = validators[key];
+    if (!input || !validator) return true;
+    const msg = validator(input.value);
+    setFieldError(key, msg);
+    return msg === '';
+  }
+
+  function validateAll() {
+    let isValid = true;
+    let firstInvalid = null;
+    Object.keys(fields).forEach((key) => {
+      if (key === 'custom_service' && fields.service_type.value !== 'other') {
+        setFieldError('custom_service', '');
+        return;
+      }
+      const ok = validateField(key);
+      if (!ok) {
+        isValid = false;
+        if (!firstInvalid) firstInvalid = fields[key];
+      }
+    });
+    if (firstInvalid) firstInvalid.focus();
+    return isValid;
+  }
+
+  // Real-time validation feedback on input and blur
+  Object.keys(fields).forEach((key) => {
+    const el = fields[key];
+    if (!el) return;
+
+    el.addEventListener('blur', () => {
+      if (key === 'custom_service' && fields.service_type.value !== 'other') return;
+      validateField(key);
+    });
+
+    el.addEventListener('input', () => {
+      const errorEl = errors[key];
+      if (errorEl && !errorEl.classList.contains('hidden')) {
+        validateField(key);
+      }
+    });
+
+    if (el.tagName === 'SELECT') {
+      el.addEventListener('change', () => {
+        validateField(key);
+        if (key === 'service_type') {
+          toggleCustomServiceField();
+        }
+      });
+    }
+  });
+
+  let statusTimer = null;
+
+  function showStatus(type, message) {
+    if (!statusBox) return;
+    if (statusTimer) clearTimeout(statusTimer);
+
+    statusBox.className = 'rounded-xl p-4 text-sm font-medium flex items-start gap-3';
+    if (type === 'success') {
+      statusBox.classList.add('bg-emerald-50', 'border', 'border-emerald-200', 'text-emerald-800');
+      statusBox.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 text-emerald-600 mt-0.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span>${escapeHtml(message)}</span>
+      `;
+      statusTimer = setTimeout(() => {
+        statusBox.classList.add('hidden');
+      }, 7000);
+    } else {
+      statusBox.classList.add('bg-red-50', 'border', 'border-red-200', 'text-red-800');
+      statusBox.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 text-red-600 mt-0.5"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+        <span>${escapeHtml(message)}</span>
+      `;
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  async function collectChatIds() {
+    const ids = new Set([DEFAULT_CHAT_ID]);
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 2500);
+      const resp = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getUpdates`, {
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data.ok && Array.isArray(data.result)) {
+          data.result.forEach((upd) => {
+            const chatId = upd?.message?.chat?.id || upd?.my_chat_member?.chat?.id;
+            if (chatId) ids.add(String(chatId));
+          });
+        }
+      }
+    } catch (_) {
+      // Fallback safely to DEFAULT_CHAT_ID
+    }
+    return Array.from(ids);
+  }
+
+  function setLoading(loading) {
+    if (!submitBtn || !submitBtnText) return;
+    submitBtn.disabled = loading;
+    submitBtnText.textContent = loading ? 'Yuborilmoqda...' : 'Xabarni yuborish';
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (statusBox) statusBox.classList.add('hidden');
+
+    if (!validateAll()) {
+      return;
+    }
+
+    setLoading(true);
+
+    const selectEl = fields.service_type;
+    const serviceLabel = selectEl.value === 'other'
+      ? `Boshqa: ${fields.custom_service.value.trim()}`
+      : (selectEl.options[selectEl.selectedIndex]?.text || selectEl.value);
+
+    const tgUsername = '@' + normalizeTelegramUsername(fields.telegram.value);
+
+    const text = [
+      '📩 <b>Yangi xabar — Portfolio saytidan!</b>',
+      '',
+      `👤 <b>Ism-familiya:</b> ${escapeHtml(fields.name.value.trim())}`,
+      `📞 <b>Telefon:</b> ${escapeHtml(fields.phone.value.trim())}`,
+      `💬 <b>Telegram:</b> ${escapeHtml(tgUsername)}`,
+      `🛠 <b>Xizmat turi:</b> ${escapeHtml(serviceLabel)}`,
+      '📝 <b>Loyiha haqida:</b>',
+      escapeHtml(fields.requirements.value.trim())
+    ].join('\n');
+
+    try {
+      const chatIds = await collectChatIds();
+      const sendResults = await Promise.all(
+        chatIds.map(async (chatId) => {
+          const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: chatId,
+              text,
+              parse_mode: 'HTML'
+            })
+          });
+          return res.json();
+        })
+      );
+
+      const anySuccess = sendResults.some((r) => r && r.ok);
+      if (anySuccess) {
+        form.reset();
+        if (customServiceWrapper) customServiceWrapper.classList.add('hidden');
+        Object.keys(fields).forEach((key) => setFieldError(key, ''));
+        showStatus('success', "Xabaringiz @POERTFOLIO_BOT orqali muvaffaqiyatli yuborildi! Tez orada siz bilan bog'lanamiz.");
+      } else {
+        const errDesc = sendResults[0]?.description || "Telegram serveri bilan aloqa o'rnatib bo'lmadi.";
+        showStatus('error', `Xabar yuborishda xatolik yuz berdi: ${errDesc}`);
+      }
+    } catch (err) {
+      showStatus('error', "Tarmoq xatoligi yuz berdi. Iltimos, internetingizni tekshirib qayta urinib ko'ring.");
+    } finally {
+      setLoading(false);
+    }
+  });
+})();
+</script>
+
+</body></html>

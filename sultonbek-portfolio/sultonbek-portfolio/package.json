@@ -1,0 +1,17 @@
+{
+  "name": "sultonbek-portfolio",
+  "version": "1.0.0",
+  "description": "Sulton Salohiddinov — Portfolio",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "portfolio",
+    "html",
+    "tailwind"
+  ],
+  "author": "Sulton Salohiddinov",
+  "license": "ISC"
+}
